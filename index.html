@@ -3,91 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Falcon Recon | 3D AI Video & Pre-Wedding Marketplace</title>
+<title>Falcon Recon | AI Video & 3D Production Studio</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-  body { background: #070b14; color: #f8fafc; line-height: 1.6; }
-  .bg-pic { position: fixed; inset: 0; z-index: -1; background: url('couple.jpg') center/cover no-repeat; opacity: 0.22; pointer-events: none; transition: 0.5s; }
-  header { background: #04070d; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 10px; }
-  .logo { font-size: 1.45rem; font-weight: 800; cursor: pointer; }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #090d16; color: #f1f5f9; line-height: 1.5; }
+  header { background: #05080f; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; flex-wrap: wrap; gap: 10px; }
+  .logo { font-size: 1.4rem; font-weight: 800; color: #fff; text-decoration: none; }
   .logo span { color: #f43f5e; }
-  nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  .nav-item { position: relative; cursor: pointer; font-weight: 600; font-size: 0.9rem; padding: 6px 10px; border-radius: 6px; }
-  .nav-item:hover { color: #fbbf24; background: rgba(255,255,255,0.08); }
-  .drop { display: none; position: absolute; top: 100%; left: 0; min-width: 230px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 6px 0; z-index: 90; }
-  .nav-item:hover .drop { display: block; }
-  .drop a, .drop div { display: block; padding: 8px 14px; color: #f8fafc; text-decoration: none; font-size: 0.86rem; }
-  .drop a:hover, .drop div:hover { background: rgba(244,63,94,0.2); color: #fbbf24; }
-  .q-bar { background: linear-gradient(90deg, #1e1b4b, #31102f, #1e1b4b); padding: 10px 5%; display: flex; justify-content: center; gap: 20px; border-bottom: 1px solid #fbbf2466; font-size: 0.88rem; flex-wrap: wrap; text-align: center; }
-  .wrap { max-width: 1260px; margin: 0 auto; padding: 22px 15px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
-  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
-  .card { background: rgba(15, 23, 42, 0.94); border: 1px solid #1e293b; border-radius: 14px; padding: 20px; margin-bottom: 20px; }
-  .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tab { flex: 1; min-width: 165px; padding: 12px; border-radius: 10px; background: #0f172a; border: 1px solid #334155; font-weight: 700; cursor: pointer; text-align: center; }
-  .tab.active, .tab:hover { background: #e11d48; border-color: #fbbf24; }
-  .demo { display: flex; align-items: center; justify-content: space-around; gap: 10px; flex-wrap: wrap; margin: 14px 0; padding: 12px; background: #04070d; border-radius: 10px; border: 1px dashed #475569; text-align: center; }
-  .demo img { width: 82px; height: 100px; object-fit: cover; border-radius: 8px; border: 2px solid #38bdf8; }
-  .demo .c-img { width: 135px; border-color: #fbbf24; }
-  .form-box { background: #070b14; padding: 16px; border-radius: 10px; border: 1px solid #334155; margin-top: 14px; }
-  .fg { margin-bottom: 11px; }
-  .fg label { display: block; font-size: 0.84rem; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
-  .fg input, .fg textarea, .fg select { width: 100%; padding: 9px; border-radius: 7px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 0.9rem; }
-  .p-sum { background: rgba(251,191,36,0.12); border: 1px solid #fbbf2488; padding: 11px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .btn { display: inline-block; background: #f43f5e; color: #fff; padding: 10px 16px; border-radius: 7px; font-weight: 700; border: none; cursor: pointer; text-decoration: none; font-size: 0.88rem; }
+  nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
+  nav a { color: #cbd5e1; text-decoration: none; font-weight: 600; cursor: pointer; }
+  nav a:hover { color: #fbbf24; }
+  .q-bar { background: #1e1b4b; padding: 9px 5%; text-align: center; font-size: 0.88rem; border-bottom: 1px solid #312e81; }
+  .wrap { max-width: 1180px; margin: 20px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr 290px; gap: 20px; }
+  @media (max-width: 850px) { .wrap { grid-template-columns: 1fr; } }
+  .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { flex: 1; min-width: 150px; padding: 11px; border-radius: 8px; background: #1f2937; border: 1px solid #374151; color: #fff; font-weight: 700; cursor: pointer; text-align: center; }
+  .tab.active { background: #e11d48; border-color: #fbbf24; }
+  .fg { margin-bottom: 12px; }
+  .fg label { display: block; font-size: 0.84rem; color: #9ca3af; margin-bottom: 4px; }
+  .fg input, .fg textarea, .fg select { width: 100%; padding: 9px; border-radius: 6px; border: 1px solid #374151; background: #090d16; color: #fff; font-size: 0.9rem; }
+  .p-box { background: #1f2937; padding: 12px; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-left: 4px solid #fbbf24; }
+  .btn { display: inline-block; background: #e11d48; color: #fff; padding: 10px 16px; border-radius: 6px; font-weight: 700; border: none; cursor: pointer; text-decoration: none; font-size: 0.88rem; }
   .btn-gold { background: #fbbf24; color: #000; }
   .btn-cyan { background: #38bdf8; color: #000; }
   .btn-green { background: #22c55e; color: #000; }
-  .v-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-top: 14px; }
-  .v-card { background: #0f172a; border: 1px solid #2e3b55; border-radius: 8px; overflow: hidden; }
-  .thumb { position: relative; height: 175px; display: block; background: #000; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background: #f43f5e; color: #fff; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  .p-box { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 8px; overflow: hidden; border: 2px solid #f43f5e; margin: 10px 0; }
-  .p-box iframe { width: 100%; height: 100%; border: 0; }
-  .wm { position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: center; align-items: center; background: repeating-linear-gradient(-30deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35) 16px, rgba(244,63,94,0.22) 16px, rgba(244,63,94,0.22) 32px); z-index: 10; }
-  .wm span { font-size: 1.25rem; font-weight: 900; color: #fff; text-shadow: 2px 2px 8px #000; transform: rotate(-20deg); border: 2px solid #fff; padding: 6px 14px; background: rgba(0,0,0,0.78); text-align: center; }
-  .l-item { display: flex; justify-content: space-between; align-items: center; padding: 9px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
-  .l-item:hover { border-color: #fbbf24; }
-  .badge { background: #fbbf24; color: #000; font-weight: 900; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; margin-right: 6px; }
-  .rev-card { background: #0f172a; border: 1px solid #334155; border-radius: 9px; padding: 13px; margin-bottom: 12px; }
-  details { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 10px 13px; margin-bottom: 8px; cursor: pointer; }
+  .v-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+  .v-item { background: #1f2937; padding: 12px; border-radius: 8px; border: 1px solid #374151; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .vid-frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 8px; overflow: hidden; margin: 10px 0; border: 2px solid #e11d48; }
+  .vid-frame iframe { width: 100%; height: 100%; border: 0; }
+  .wm { position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.45); z-index: 10; }
+  .wm span { font-size: 1.2rem; font-weight: 900; color: #fff; transform: rotate(-18deg); border: 2px solid #fff; padding: 6px 12px; background: rgba(0,0,0,0.8); text-align: center; }
+  .l-row { display: flex; justify-content: space-between; padding: 9px; background: #1f2937; border-radius: 7px; margin-bottom: 8px; cursor: pointer; font-size: 0.88rem; }
+  .l-row:hover { border: 1px solid #fbbf24; }
+  details { background: #1f2937; padding: 10px 12px; border-radius: 7px; margin-bottom: 8px; cursor: pointer; }
   summary { font-weight: 700; color: #fbbf24; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 200; justify-content: center; align-items: center; padding: 14px; }
-  .m-body { background: #0f172a; border: 1px solid #475569; border-radius: 12px; padding: 20px; max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
-  .close { position: absolute; top: 10px; right: 14px; font-size: 1.5rem; cursor: pointer; color: #94a3b8; }
-  footer { background: #04070d; padding: 22px 5%; text-align: center; border-top: 1px solid #1e293b; color: #94a3b8; font-size: 0.84rem; margin-top: 25px; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; justify-content: center; align-items: center; padding: 15px; }
+  .m-card { background: #111827; border: 1px solid #374151; border-radius: 10px; padding: 20px; max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+  .close { position: absolute; top: 10px; right: 14px; font-size: 1.4rem; cursor: pointer; color: #9ca3af; }
+  footer { text-align: center; padding: 20px; border-top: 1px solid #1f2937; color: #9ca3af; font-size: 0.84rem; margin-top: 20px; }
   footer a { color: #38bdf8; text-decoration: none; }
 </style>
 </head>
 <body>
-<div id="bg-pic" class="bg-pic"></div>
 
 <header>
-  <div class="logo" onclick="setCat('prewedding')">FALCON <span>RECON</span></div>
+  <a class="logo" onclick="setCat('prewedding')">FALCON <span>RECON</span></a>
   <nav>
-    <div class="nav-item" onclick="setCat('prewedding');window.scrollTo(0,0)">Home</div>
-    <div class="nav-item">YouTube Channels ▾
-      <div class="drop">
-        <a href="https://youtube.com" target="_blank">🎬 Falcon Recon Channel ↗</a>
-        <a href="https://youtube.com" target="_blank">🌿 Evergreen Frames Channel ↗</a>
-      </div>
-    </div>
-    <div class="nav-item">Our Services ▾
-      <div class="drop">
-        <div onclick="setCat('prewedding')">💑 1. AI Pre-Wedding (₹500/min)</div>
-        <div onclick="setCat('review')">🛍️ 2. Product Review (₹500/min)</div>
-        <div onclick="setCat('cartoon')">🧸 3. 3D Cartoon & Story ($10/min)</div>
-      </div>
-    </div>
-    <div class="nav-item" onclick="document.getElementById('track-sec').scrollIntoView({behavior:'smooth'})">Track Order (FR-ID)</div>
-    <div class="nav-item" onclick="document.getElementById('faq-sec').scrollIntoView({behavior:'smooth'})">FAQ & Contact</div>
+    <a onclick="setCat('prewedding')">Services</a>
+    <a href="https://youtube.com" target="_blank">YouTube 1 ↗</a>
+    <a href="https://youtube.com" target="_blank">YouTube 2 ↗</a>
+    <a onclick="document.getElementById('track').scrollIntoView()">Track Order</a>
+    <a onclick="document.getElementById('faq').scrollIntoView()">FAQ & Contact</a>
   </nav>
 </header>
 
 <div class="q-bar">
-  <div>🟢 <strong>Live Queue:</strong> <span id="q-cnt">1</span> Orders</div>
-  <div>⏱ <strong>Est. Delivery:</strong> <span id="q-days" style="color:#fbbf24;font-weight:bold">2 Days</span> (2 Mins/Day)</div>
-  <div>🎁 <strong>Combo Offer:</strong> 2.5% OFF on 2+ Mins!</div>
+  🟢 <strong>Live Queue:</strong> <span id="q-cnt">1</span> Orders &nbsp;|&nbsp; 
+  ⏱ <strong>Est. Delivery:</strong> <span id="q-days" style="color:#fbbf24;font-weight:bold">2 Days</span> (2 Mins/Day) &nbsp;|&nbsp; 
+  🎁 <strong>2.5% OFF</strong> on 2+ Mins!
 </div>
 
 <div class="wrap">
@@ -99,21 +73,57 @@
     </div>
 
     <div class="card">
-      <h1 id="c-title" style="font-size:1.65rem;margin-bottom:6px">AI Selfie to Pre-Wedding Video</h1>
-      <p id="c-desc" style="color:#94a3b8;font-size:0.92rem">Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris.</p>
+      <h1 id="c-title" style="font-size:1.5rem;margin-bottom:4px">AI Selfie to Pre-Wedding Video</h1>
+      <p id="c-desc" style="color:#9ca3af;font-size:0.9rem;margin-bottom:14px">Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris.</p>
 
-      <div class="demo" id="demo-box">
-        <div><img src="boy.jpg" alt="Groom"><br><small style="color:#38bdf8">1. Groom Selfie</small></div>
-        <div style="font-size:1.3rem;font-weight:bold">+</div>
-        <div><img src="girl.jpg" alt="Bride"><br><small style="color:#38bdf8">2. Bride Selfie</small></div>
-        <div style="font-size:1.7rem;color:#fbbf24;font-weight:bold">➔</div>
-        <div><img src="couple.jpg" class="c-img" alt="Couple"><br><small style="color:#fbbf24">🎬 1-Min AI Video</small></div>
-      </div>
-
-      <div class="form-box">
-        <h3 style="margin-bottom:10px;color:#fbbf24">🚀 Place Your Order Now</h3>
-        <form id="ord-form" onsubmit="addOrder(event)">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px">
-            <div class="fg"><label>Your Name *</label><input type="text" id="o-name" required placeholder="Full name"></div>
-            <div class="fg"><label>Email / WhatsApp *</label><input type="text" id="o-contact" required placeholder="you@gmail.com or +91..."></div>
+      <form id="ord-form" onsubmit="addOrder(event)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+          <div class="fg"><label>Your Name *</label><input type="text" id="o-name" required placeholder="Full name"></div>
+          <div class="fg"><label>Email / WhatsApp *</label><input type="text" id="o-contact" required placeholder="you@gmail.com or +91..."></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+          <div class="fg"><label>Duration (Minutes) *</label>
+            <select id="o-dur" onchange="calcPrice()">
+              <option value="1">1 Minute (Standard)</option>
+              <option value="2">2 Minutes (2.5% OFF)</option>
+              <option value="3">3 Minutes (2.5% OFF)</option>
+              <option value="5">5 Minutes (2.5% OFF)</option>
+            </select>
           </div>
+          <div class="fg"><label id="up-lbl">Upload Selfies / Files *</label><input type="file" id="o-files" multiple required></div>
+        </div>
+        <div class="fg"><label>Requirements (Location, Song, Script) *</label><textarea id="o-req" rows="2" required placeholder="Describe your requirements..."></textarea></div>
+        <div class="p-box">
+          <div><small style="color:#9ca3af">Total Price:</small><br><strong id="p-disp" style="font-size:1.2rem;color:#4ade80">₹500</strong> <span id="d-badge" style="display:none;background:#22c55e;color:#000;font-size:0.7rem;font-weight:bold;padding:2px 5px;border-radius:4px">2.5% OFF</span></div>
+          <div><small style="color:#9ca3af">Est. Delivery:</small><br><strong id="t-disp" style="color:#fbbf24">2 Days</strong></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn" style="flex:1">1. Submit Order & Get FR-ID</button>
+          <a href="https://razorpay.com" target="_blank" class="btn btn-gold">2. Pay via Razorpay ↗</a>
+        </div>
+      </form>
+
+      <h3 style="margin-top:20px;margin-bottom:6px;font-size:1.1rem">🎬 Previous Work Samples (Click to Watch)</h3>
+      <div class="v-grid" id="v-grid"></div>
+    </div>
+
+    <div id="track" class="card">
+      <h2 style="font-size:1.25rem;margin-bottom:6px">🔍 Track Order & Download (FR-01, FR-04...)</h2>
+      <div style="display:flex;gap:8px;max-width:400px;margin-bottom:10px">
+        <input type="text" id="tr-in" placeholder="Enter ID (e.g. FR-01)" style="flex:1;padding:9px;border-radius:6px;border:1px solid #374151;background:#090d16;color:#fff;text-transform:uppercase">
+        <button class="btn btn-cyan" onclick="trackId()">Track</button>
+      </div>
+      <div id="tr-res" style="display:none;background:#090d16;border:1px solid #374151;border-radius:8px;padding:14px"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:1.25rem;margin-bottom:10px">⭐ Completed Orders & Reviews</h2>
+      <div id="rev-list"></div>
+    </div>
+
+    <div id="faq" class="card">
+      <h2 style="font-size:1.25rem;margin-bottom:10px">❓ FAQ & Contact Us</h2>
+      <details open><summary>1. How do I place an order?</summary><p style="margin-top:5px;color:#9ca3af;font-size:0.86rem">Select your service tab, upload photos, enter requirements, submit to get your FR-ID, and pay via Razorpay.</p></details>
+      <details><summary>2. How fast is delivery?</summary><p style="margin-top:5px;color:#9ca3af;font-size:0.86rem">Standard speed is 2 minutes of video per day (minimum 2 days delivery).</p></details>
+      <details><summary>3. How does Preview & Download work?</summary><p style="margin-top:5px;color:#9ca3af;font-size:0.86rem">Watch your watermarked preview in Track Order, request changes if needed, or submit a review to unlock clean HD Google Drive download (auto-completes in 10 hours).</p></details>
+      <hr style="border-color:#374151;margin:15px 0">
