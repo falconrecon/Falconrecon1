@@ -1,507 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Falcon Recon | 3D AI Video & Pre-Wedding Marketplace</title>
-    <style>
-        :root {
-            --bg: #070b14;
-            --card: rgba(17, 25, 44, 0.88);
-            --accent: #f43f5e;
-            --gold: #fbbf24;
-            --cyan: #38bdf8;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; position: relative; }
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Falcon Recon | 3D AI Video & Pre-Wedding Marketplace</title>
+<style>
+:root{--bg:#070b14;--card:rgba(15,23,42,0.92);--accent:#f43f5e;--gold:#fbbf24;--cyan:#38bdf8;--text:#f8fafc;--muted:#94a3b8}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+#dynamic-bg{position:fixed;inset:0;z-index:-2;background:url('couple.jpg') center/cover no-repeat;filter:brightness(0.32);transition:0.6s}
+.bg-overlay{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at top right,rgba(244,63,94,0.18),rgba(7,11,20,0.9))}
+header{background:rgba(4,7,13,0.95);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+.logo{font-size:1.5rem;font-weight:800;cursor:pointer}.logo span{color:var(--accent)}
+nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-item{position:relative;cursor:pointer;font-weight:600;font-size:0.9rem;padding:6px 10px;border-radius:6px}
+.nav-item:hover{color:var(--gold);background:rgba(255,255,255,0.06)}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:240px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:6px 0;z-index:200}
+.nav-item:hover .dropdown-menu{display:block}
+.dropdown-menu a,.dropdown-menu div{display:block;padding:9px 14px;color:var(--text);text-decoration:none;font-size:0.88rem}
+.dropdown-menu a:hover,.dropdown-menu div:hover{background:rgba(244,63,94,0.2);color:var(--gold)}
+.queue-bar{background:linear-gradient(90deg,#1e1b4b,#31102f,#1e1b4b);padding:10px 5%;display:flex;justify-content:center;gap:20px;border-bottom:1px solid rgba(251,191,36,0.4);font-size:0.88rem;flex-wrap:wrap;text-align:center}
+.pulse-dot{height:9px;width:9px;background:#22c55e;border-radius:50%;display:inline-block;margin-right:6px}
+.main-wrapper{max-width:1280px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:1fr 310px;gap:22px}
+@media(max-width:920px){.main-wrapper{grid-template-columns:1fr}}
+.glass-card{background:var(--card);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 12px 30px rgba(0,0,0,0.5)}
+.service-tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.s-tab{flex:1;min-width:170px;padding:13px;border-radius:10px;background:#0f172a;border:1px solid #334155;font-weight:700;cursor:pointer;text-align:center;transition:0.25s}
+.s-tab.active,.s-tab:hover{background:linear-gradient(135deg,var(--accent),#be123c);border-color:var(--gold)}
+.demo-flow{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;margin:16px 0;padding:14px;background:rgba(0,0,0,0.45);border-radius:10px;border:1px dashed #475569;text-align:center}
+.demo-flow img{width:85px;height:105px;object-fit:cover;border-radius:8px;border:2px solid var(--cyan)}
+.demo-flow .couple-img{width:140px;border-color:var(--gold)}
+.order-form-box{background:rgba(7,11,20,0.85);padding:18px;border-radius:10px;border:1px solid #334155;margin-top:15px}
+.fg{margin-bottom:12px}.fg label{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+.fg input,.fg textarea,.fg select{width:100%;padding:9px 11px;border-radius:7px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:0.92rem}
+.price-summary{background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.45);padding:12px;border-radius:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:7px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:0.9rem}
+.btn-gold{background:var(--gold);color:#000}.btn-cyan{background:var(--cyan);color:#000}.btn-green{background:#22c55e;color:#000}
+.v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:15px}
+.v-card{background:#0f172a;border:1px solid #2e3b55;border-radius:9px;overflow:hidden}
+.thumb{position:relative;height:185px;display:block;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.play-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(244,63,94,0.95);color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.preview-container{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden;border:2px solid var(--accent);margin:10px 0}
+.preview-container iframe{width:100%;height:100%;border:0}
+.heavy-watermark{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:center;align-items:center;background:repeating-linear-gradient(-30deg,rgba(0,0,0,0.35),rgba(0,0,0,0.35) 16px,rgba(244,63,94,0.22) 16px,rgba(244,63,94,0.22) 32px);z-index:10}
+.heavy-watermark span{font-size:1.3rem;font-weight:900;color:#fff;text-shadow:2px 2px 8px #000;transform:rotate(-20deg);border:2px solid #fff;padding:6px 14px;background:rgba(0,0,0,0.75);text-align:center}
+.leader-item{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#0f172a;border:1px solid #334155;border-radius:8px;margin-bottom:9px;cursor:pointer}
+.leader-item:hover{border-color:var(--gold)}
+.rank-badge{background:var(--gold);color:#000;font-weight:900;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.78rem;margin-right:7px}
+.review-card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:14px}
+details{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px 14px;margin-bottom:9px;cursor:pointer}
+summary{font-weight:700;color:var(--gold)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:500;justify-content:center;align-items:center;padding:15px}
+.modal-content{background:#0f172a;border:1px solid #475569;border-radius:12px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.close-btn{position:absolute;top:10px;right:15px;font-size:1.5rem;cursor:pointer;color:var(--muted)}
+footer{background:#04070d;padding:25px 5%;text-align:center;border-top:1px solid #1e293b;color:var(--muted);font-size:0.84rem;margin-top:30px}
+footer a{color:var(--cyan);text-decoration:none}
+</style>
+</head>
+<body>
+<div id="dynamic-bg"></div><div class="bg-overlay"></div>
+<header>
+  <div class="logo" onclick="switchCategory('prewedding')">FALCON <span>RECON</span></div>
+  <nav>
+    <div class="nav-item" onclick="switchCategory('prewedding');window.scrollTo(0,0)">Home</div>
+    <div class="nav-item">YouTube Channels ▾
+      <div class="dropdown-menu">
+        <a href="https://youtube.com" target="_blank">🎬 Falcon Recon Channel ↗</a>
+        <a href="https://youtube.com" target="_blank">🌿 Evergreen Frames Channel ↗</a>
+      </div>
+    </div>
+    <div class="nav-item">Our Services ▾
+      <div class="dropdown-menu">
+        <div onclick="switchCategory('prewedding')">💑 1. AI Pre-Wedding (₹500/min)</div>
+        <div onclick="switchCategory('review')">🛍️ 2. Product Review (₹500/min)</div>
+        <div onclick="switchCategory('cartoon')">🧸 3. 3D Cartoon & Story ($10/min)</div>
+      </div>
+    </div>
+    <div class="nav-item" onclick="document.getElementById('tracker-section').scrollIntoView({behavior:'smooth'})">Track Order (FR-ID)</div>
+    <div class="nav-item" onclick="document.getElementById('faq-contact-section').scrollIntoView({behavior:'smooth'})">FAQ & Contact</div>
+  </nav>
+</header>
 
-        #dynamic-bg {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
-            background-image: url('couple.jpg');
-            background-size: cover; background-position: center;
-            transition: background-image 0.7s ease-in-out, transform 0.4s ease;
-            filter: brightness(0.28) contrast(1.12);
-        }
-        .bg-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
-            background: radial-gradient(circle at top right, rgba(244, 63, 94, 0.16), rgba(7, 11, 20, 0.93));
-        }
+<div class="queue-bar">
+  <div><span class="pulse-dot"></span><strong>Live Status:</strong> <span id="live-queue-count">1</span> Orders in Queue</div>
+  <div>⏱ <strong>Est. Delivery:</strong> <span id="live-delivery-days" style="color:var(--gold);font-weight:bold">2 Days</span> (2 Mins/Day)</div>
+  <div>🎁 <strong>Combo Offer:</strong> 2.5% OFF on 2+ Mins Orders!</div>
+</div>
 
-        header {
-            background: rgba(4, 7, 13, 0.94); backdrop-filter: blur(12px);
-            padding: 14px 5%; display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 1000; flex-wrap: wrap; gap: 10px;
-        }
-        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; cursor: pointer; }
-        .logo span { color: var(--accent); }
-        nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-        .nav-item { position: relative; cursor: pointer; font-weight: 600; font-size: 0.95rem; color: var(--text); padding: 6px 10px; border-radius: 6px; transition: 0.2s; }
-        .nav-item:hover { color: var(--gold); background: rgba(255,255,255,0.06); }
-
-        .dropdown-menu {
-            display: none; position: absolute; top: 100%; left: 0; min-width: 255px;
-            background: #0f172a; border: 1px solid #334155; border-radius: 10px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8); padding: 8px 0; z-index: 1100;
-        }
-        .nav-item:hover .dropdown-menu { display: block; }
-        .dropdown-menu a, .dropdown-menu div {
-            display: block; padding: 10px 16px; color: var(--text); text-decoration: none;
-            font-size: 0.9rem; border-left: 3px solid transparent; transition: 0.2s;
-        }
-        .dropdown-menu a:hover, .dropdown-menu div:hover {
-            background: rgba(244, 63, 94, 0.18); border-left-color: var(--accent); color: var(--gold);
-        }
-
-        .queue-bar {
-            background: linear-gradient(90deg, #1e1b4b, #31102f, #1e1b4b);
-            padding: 10px 5%; display: flex; justify-content: center; align-items: center; gap: 22px;
-            border-bottom: 1px solid rgba(251, 191, 36, 0.35); font-size: 0.9rem; flex-wrap: wrap; text-align: center;
-        }
-        .pulse-dot { height: 10px; width: 10px; background: #22c55e; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #22c55e; margin-right: 6px; }
-
-        .main-wrapper { max-width: 1300px; margin: 0 auto; padding: 28px 20px; display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
-        @media (max-width: 960px) { .main-wrapper { grid-template-columns: 1fr; } }
-
-        .glass-card {
-            background: var(--card); backdrop-filter: blur(14px);
-            border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
-            padding: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.45);
-            transition: transform 0.3s ease, border-color 0.3s ease; margin-bottom: 24px;
-        }
-        .glass-card:hover { border-color: rgba(244, 63, 94, 0.45); }
-
-        .service-tabs { display: flex; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
-        .s-tab {
-            flex: 1; min-width: 185px; padding: 14px 16px; border-radius: 12px;
-            background: rgba(15, 23, 42, 0.92); border: 1px solid #334155;
-            color: var(--text); font-weight: 700; cursor: pointer; text-align: center; transition: 0.3s;
-        }
-        .s-tab.active, .s-tab:hover {
-            background: linear-gradient(135deg, var(--accent), #be123c); border-color: var(--gold);
-            transform: translateY(-3px); box-shadow: 0 8px 20px rgba(244, 63, 94, 0.35);
-        }
-
-        .demo-flow { display: flex; align-items: center; justify-content: space-around; gap: 15px; flex-wrap: wrap; margin: 18px 0; padding: 18px; background: rgba(0,0,0,0.45); border-radius: 12px; border: 1px dashed #475569; }
-        .photo-box { text-align: center; }
-        .photo-box img { width: 88px; height: 108px; object-fit: cover; border-radius: 10px; border: 2px solid var(--cyan); background: #1e293b; }
-        .couple-result img { width: 148px; height: 108px; object-fit: cover; border-radius: 10px; border: 2px solid var(--gold); background: #1e293b; }
-
-        .order-form-box { background: rgba(9, 13, 22, 0.8); padding: 22px; border-radius: 12px; border: 1px solid #334155; margin-top: 18px; }
-        .fg { margin-bottom: 14px; }
-        .fg label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-        .fg input, .fg textarea, .fg select {
-            width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155;
-            background: #0f172a; color: white; font-size: 0.95rem;
-        }
-        .price-summary {
-            background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.45);
-            padding: 12px 16px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-        }
-        .btn {
-            display: inline-block; background: var(--accent); color: white; padding: 11px 20px;
-            border-radius: 8px; font-weight: bold; border: none; cursor: pointer; text-decoration: none; font-size: 0.93rem; transition: 0.2s;
-        }
-        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-        .btn-gold { background: var(--gold); color: #070b14; }
-        .btn-cyan { background: var(--cyan); color: #070b14; }
-        .btn-green { background: #22c55e; color: #070b14; }
-
-        .v-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; margin-top: 18px; }
-        .v-card { background: #0f172a; border: 1px solid #2e3b55; border-radius: 10px; overflow: hidden; transition: 0.3s; }
-        .v-card:hover { transform: translateY(-4px); border-color: var(--gold); }
-        .thumb { position: relative; height: 205px; display: block; overflow: hidden; background: #000; }
-        .thumb img { width: 100%; height: 100%; object-fit: cover; }
-        .play-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(244,63,94,0.95); color: white; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
-
-        .preview-container { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; overflow: hidden; border: 2px solid var(--accent); margin: 12px 0; }
-        .preview-container iframe { width: 100%; height: 100%; border: 0; }
-        .heavy-watermark {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center;
-            background: repeating-linear-gradient(-30deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35) 18px, rgba(244,63,94,0.22) 18px, rgba(244,63,94,0.22) 36px);
-            z-index: 10;
-        }
-        .heavy-watermark span {
-            font-size: 1.55rem; font-weight: 900; color: rgba(255, 255, 255, 0.85);
-            text-shadow: 3px 3px 10px #000, -3px -3px 10px #000, 0 0 15px #000;
-            transform: rotate(-22deg); letter-spacing: 3px; text-align: center;
-            border: 3px solid rgba(255,255,255,0.7); padding: 8px 16px; background: rgba(0, 0, 0, 0.72);
-        }
-
-        .leader-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 12px; background: rgba(15, 23, 42, 0.92); border: 1px solid #334155;
-            border-radius: 10px; margin-bottom: 10px; cursor: pointer; transition: 0.2s;
-        }
-        .leader-item:hover { border-color: var(--gold); transform: translateX(4px); }
-        .rank-badge { background: var(--gold); color: #000; font-weight: 900; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; margin-right: 8px; }
-
-        .review-card { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-        details { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; }
-        summary { font-weight: 700; color: var(--gold); }
-
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.88); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
-        .modal-content { background: #0f172a; border: 1px solid #475569; border-radius: 14px; padding: 25px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
-        .close-btn { position: absolute; top: 12px; right: 18px; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
-
-        footer { background: #04070d; padding: 30px 5%; text-align: center; border-top: 1px solid #1e293b; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
-    <!-- Buyer Details Modal (for Top Buyers Leaderboard Click) -->
-    <div id="buyer-modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
-        <div class="modal-content">
-            <span class="close-btn" onclick="document.getElementById('buyer-modal').style.display='none'">&times;</span>
-            <div id="buyer-modal-body"></div>
-        </div>
+<div class="main-wrapper">
+  <div>
+    <div class="service-tabs">
+      <div class="s-tab active" id="tab-prewedding" onclick="switchCategory('prewedding')">💑 AI Pre-Wedding<br><small>₹500 / 1 Min</small></div>
+      <div class="s-tab" id="tab-review" onclick="switchCategory('review')">🛍️ Product Review<br><small>₹500 / 1 Min</small></div>
+      <div class="s-tab" id="tab-cartoon" onclick="switchCategory('cartoon')">🧸 3D Cartoon & Story<br><small>$10 (₹850) / 1 Min</small></div>
     </div>
 
-    <!-- Secret Admin Login & Dashboard Modal -->
-    <div id="admin-modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
-        <div class="modal-content" style="max-width:750px;">
-            <span class="close-btn" onclick="document.getElementById('admin-modal').style.display='none'">&times;</span>
-            <h2 style="color:var(--gold); margin-bottom:10px;">🔐 Falcon Recon Admin Control Panel</h2>
-            
-            <div id="admin-login-box">
-                <p style="color:var(--muted); font-size:0.9rem; margin-bottom:10px;">Enter Admin Password to manage orders, delivery links, and client queries:</p>
-                <div style="display:flex; gap:10px;">
-                    <input type="password" id="admin-pass-input" placeholder="Enter Password (falcon123)" style="flex:1; padding:10px; border-radius:8px; border:1px solid #334155; background:#070b14; color:white;">
-                    <button class="btn" onclick="verifyAdmin()">Login</button>
-                </div>
-            </div>
+    <div class="glass-card">
+      <h1 id="cat-title" style="font-size:1.7rem;margin-bottom:6px">AI Selfie to Pre-Wedding Video</h1>
+      <p id="cat-desc" style="color:var(--muted);font-size:0.95rem">Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris.</p>
 
-            <div id="admin-dashboard-box" style="display:none;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
-                    <span style="color:#4ade80; font-weight:bold;">✅ Logged in as Admin</span>
-                    <button class="btn btn-cyan" style="padding:6px 12px; font-size:0.8rem;" onclick="resetDemoData()">Reset Default Demo Data</button>
-                </div>
+      <div class="demo-flow" id="prewedding-demo-box">
+        <div><img src="boy.jpg" alt="Groom"><br><small style="color:var(--cyan)">1. Groom Selfie</small></div>
+        <div style="font-size:1.4rem;font-weight:bold">+</div>
+        <div><img src="girl.jpg" alt="Bride"><br><small style="color:var(--cyan)">2. Bride Selfie</small></div>
+        <div style="font-size:1.8rem;color:var(--gold);font-weight:bold">➔</div>
+        <div><img src="couple.jpg" class="couple-img" alt="Couple"><br><small style="color:var(--gold)">🎬 1-Min AI Video</small></div>
+      </div>
 
-                <h3 style="margin-bottom:10px; border-bottom:1px solid #334155; padding-bottom:5px;">📦 All Orders (Update Status & Links)</h3>
-                <div id="admin-orders-list" style="margin-bottom:20px;"></div>
-
-                <h3 style="margin-bottom:10px; border-bottom:1px solid #334155; padding-bottom:5px;">📩 Contact Queries</h3>
-                <div id="admin-queries-list"></div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <p><strong>Falcon Recon</strong> — AI Video & 3D Production Studio | Vadodara, Gujarat, India</p>
-        <p style="margin-top:6px;">
-            Channels: <a href="https://youtube.com" target="_blank">@FalconRecon-y4c</a> | 
-            <a href="https://youtube.com" target="_blank">@EvergreenFrames-f7k</a>
-        </p>
-        <p style="margin-top:10px; font-size:0.78rem; color:#475569;">
-            © 2026 Falcon Recon. All rights reserved. • 
-            <span style="cursor:pointer; text-decoration:underline;" onclick="openAdminPanel()">Staff Portal</span>
-        </p>
-    </footer>
-
-    <script>
-        const serviceData = {
-            prewedding: {
-                title: "AI Selfie to Pre-Wedding Video",
-                desc: "Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris with royal wedding outfits.",
-                bg: "couple.jpg",
-                rate: 500,
-                currency: "₹",
-                uploadLabel: "Upload 2 Selfies (Groom & Bride) *",
-                showDemo: true,
-                razorpay: "https://razorpay.com",
-                videos: [
-                    { id: "mP6f2u0T2aA", title: "Kashmir Snow Romantic AI Pre-Wedding" },
-                    { id: "kL9q1w8E4rT", title: "Royal Palace Sunset Couple Teaser" },
-                    { id: "vN3x7c5B1mP", title: "Leh-Ladakh Bike & Mountain Pre-Wedding" },
-                    { id: "qW8e2r4T6yU", title: "Paris Eiffel Tower Cinematic AI Video" },
-                    { id: "zX9c1v3B5nM", title: "Traditional Rajasthani Heritage Wedding Look" },
-                    { id: "pO0i9u8Y7tR", title: "Beach Sunset Romantic Song AI Reel" },
-                    { id: "aS1d2f3G4hJ", title: "Manali Pine Forest Dreamy Couple Video" },
-                    { id: "lK9j8h7G6fD", title: "Luxury Yacht Dubai Pre-Wedding Teaser" },
-                    { id: "wE3r4t5Y6uI", title: "Vrindavan Divine Theme Couple Video" },
-                    { id: "rT5y6u7I8oP", title: "Taj Mahal Sunrise Royal AI Pre-Wedding" },
-                    { id: "yU7i8o9P0aS", title: "Rainy Romantic Bollywood Style AI Video" },
-                    { id: "uI9o0p1A2sD", title: "Udaipur Lake Pichola Cinematic Teaser" },
-                    { id: "iO0p1a2S3dF", title: "Swiss Alps Snowfall Couple AI Video" },
-                    { id: "oP1a2s3D4fG", title: "Vintage Retro 90s Bollywood Pre-Wedding" },
-                    { id: "sD3f4g5H6jK", title: "Neon Night City Romantic Couple Edit" },
-                    { id: "dF4g5h6J7kL", title: "Save The Date 3D Invitation AI Video" }
-                ]
-            },
-            review: {
-                title: "AI Spokesperson & Product Review Video",
-                desc: "Boost your Amazon, Flipkart, or Shopify sales with realistic AI presenter product reviews, unboxing, and ad commercials.",
-                bg: "boy.jpg",
-                rate: 500,
-                currency: "₹",
-                uploadLabel: "Upload Product Photos / Logo *",
-                showDemo: false,
-                razorpay: "https://razorpay.com",
-                videos: [
-                    { id: "gH6j7k8L9zX", title: "Smartwatch Features & Unboxing AI Review" },
-                    { id: "hJ7k8l9Z0xC", title: "Skincare & Serum Commercial AI Ad" },
-                    { id: "jK8l9z0X1cV", title: "Wireless Earbuds Tech Review Presentation" },
-                    { id: "kL9z0x1C2vB", title: "Home Kitchen Gadget E-Commerce Promo" }
-                ]
-            },
-            cartoon: {
-                title: "3D Cartoon, Mythological & Kids Story Video",
-                desc: "High-retention 3D animated stories, Ramayana/Krishna episodes, devotional mantras, and kids rhymes for YouTube monetization.",
-                bg: "girl.jpg",
-                rate: 10,
-                currency: "$",
-                inrRate: 850,
-                uploadLabel: "Upload Character Reference / Script File *",
-                showDemo: false,
-                razorpay: "https://razorpay.com",
-                videos: [
-                    { id: "lZ0x1c2V3bN", title: "3D Ramayana Epic Scene Animation" },
-                    { id: "zX1c2v3B4nM", title: "Devotional Mantra & Temple 3D Visuals" },
-                    { id: "cV3b4n5M6qW", title: "Kids Moral Story 3D Cartoon Episode" },
-                    { id: "vB4n5m6Q7wE", title: "Bal Krishna Leela 3D Animated Short" }
-                ]
-            }
-        };
-
-        let currentCat = "prewedding";
-
-        const defaultOrders = [
-            {
-                id: "FR-01",
-                name: "Rohan & Priya Sharma",
-                contact: "rohan.sharma@gmail.com",
-                category: "AI Pre-Wedding",
-                minutes: 3,
-                amountINR: 1463,
-                displayPrice: "₹1,463",
-                req: "Kashmir snowfall + Udaipur palace theme with Arijit Singh romantic track",
-                status: "Completed",
-                previewYtId: "mP6f2u0T2aA",
-                driveLink: "https://google.com",
-                deliveredAt: Date.now() - 86400000,
-                review: { stars: 5, text: "Unbelievable quality! Just from 2 normal phone selfies, they created a full Bollywood-level Kashmir pre-wedding video. Worth every rupee!" }
-            },
-            {
-                id: "FR-02",
-                name: "Vikramaditya Tech Store",
-                contact: "+91 98250 11223",
-                category: "Product Review",
-                minutes: 2,
-                amountINR: 975,
-                displayPrice: "₹975",
-                req: "3D studio product showcase for our new ANC Earbuds with Hindi + English voiceover",
-                status: "Completed",
-                previewYtId: "jK8l9z0X1cV",
-                driveLink: "https://google.com",
-                deliveredAt: Date.now() - 60000000,
-                review: { stars: 5, text: "Our Amazon ad CTR jumped by 40% after using Falcon Recon's 3D product video. Super fast delivery!" }
-            },
-            {
-                id: "FR-03",
-                name: "Ananya Verma (Kids TV)",
-                contact: "ananya.yt@gmail.com",
-                category: "3D Cartoon & Story",
-                minutes: 1,
-                amountINR: 850,
-                displayPrice: "$10 (₹850)",
-                req: "1 minute 3D animated Hanuman Chalisa / Ramayana intro for my YouTube channel",
-                status: "Completed",
-                previewYtId: "lZ0x1c2V3bN",
-                driveLink: "https://google.com",
-                deliveredAt: Date.now() - 45000000,
-                review: { stars: 5, text: "Pixar-level 3D lighting and expressions! My subscribers loved it." }
-            },
-            {
-                id: "FR-04",
-                name: "Siddharth Malhotra",
-                contact: "sid.m@gmail.com",
-                category: "AI Pre-Wedding",
-                minutes: 1,
-                amountINR: 500,
-                displayPrice: "₹500",
-                req: "Paris Eiffel Tower evening lights couple video",
-                status: "Preview Ready",
-                previewYtId: "qW8e2r4T6yU",
-                driveLink: "https://google.com",
-                deliveredAt: Date.now() - (2 * 3600 * 1000),
-                review: null
-            },
-            {
-    <div id="buyer-modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
-        <div class="modal-content">
-            <span class="close-btn" onclick="document.getElementById('buyer-modal').style.display='none'">&times;</span>
-            <div id="buyer-modal-body"></div>
-        </div>
-    </div>
-
-    <div id="admin-modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
-        <div class="modal-content" style="max-width:750px;">
-            <span class="close-btn" onclick="document.getElementById('admin-modal').style.display='none'">&times;</span>
-            <h2 style="color:var(--gold); margin-bottom:10px;">🔐 Falcon Recon Admin Control Panel</h2>
-            
-            <div id="admin-login-box">
-                <p style="color:var(--muted); font-size:0.9rem; margin-bottom:10px;">Enter Admin Password to manage orders, delivery links, and client queries:</p>
-                <div style="display:flex; gap:10px;">
-                    <input type="password" id="admin-pass-input" placeholder="Enter Password (falcon123)" style="flex:1; padding:10px; border-radius:8px; border:1px solid #334155; background:#070b14; color:white;">
-                    <button class="btn" onclick="verifyAdmin()">Login</button>
-                </div>
-            </div>
-
-            <div id="admin-dashboard-box" style="display:none;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
-                    <span style="color:#4ade80; font-weight:bold;">✅ Logged in as Admin</span>
-                    <button class="btn btn-cyan" style="padding:6px 12px; font-size:0.8rem;" onclick="resetDemoData()">Reset Default Demo Data</button>
-                </div>
-
-                <h3 style="margin-bottom:10px; border-bottom:1px solid #334155; padding-bottom:5px;">📦 All Orders (Update Status & Links)</h3>
-                <div id="admin-orders-list" style="margin-bottom:20px;"></div>
-
-                <h3 style="margin-bottom:10px; border-bottom:1px solid #334155; padding-bottom:5px;">📩 Contact Queries</h3>
-                <div id="admin-queries-list"></div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <p><strong>Falcon Recon</strong> — AI Video & 3D Production Studio | Vadodara, Gujarat, India</p>
-        <p style="margin-top:6px;">
-            Channels: <a href="https://youtube.com" target="_blank">@FalconRecon-y4c</a> | 
-            <a href="https://youtube.com" target="_blank">@EvergreenFrames-f7k</a>
-        </p>
-        <p style="margin-top:10px; font-size:0.78rem; color:#475569;">
-            © 2026 Falcon Recon. All rights reserved. • 
-            <span style="cursor:pointer; text-decoration:underline;" onclick="openAdminPanel()">Staff Portal</span>
-        </p>
-    </footer>
-
-    <script>
-        const serviceData = {
-            prewedding: {
-                title: "AI Selfie to Pre-Wedding Video",
-                desc: "Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris with royal wedding outfits.",
-                bg: "couple.jpg",
-                rate: 500,
-                currency: "₹",
-                uploadLabel: "Upload 2 Selfies (Groom & Bride) *",
-                showDemo: true,
-                razorpay: "https://razorpay.com",
-                videos: [
-                    { id: "mP6f2u0T2aA", title: "Kashmir Snow Romantic AI Pre-Wedding" },
-                    { id: "kL9q1w8E4rT", title: "Royal Palace Sunset Couple Teaser" },
-                    { id: "vN3x7c5B1mP", title: "Leh-Ladakh Bike & Mountain Pre-Wedding" },
-                    { id: "qW8e2r4T6yU", title: "Paris Eiffel Tower Cinematic AI Video" },
-                    { id: "zX9c1v3B5nM", title: "Traditional Rajasthani Heritage Wedding Look" },
-                    { id: "pO0i9u8Y7tR", title: "Beach Sunset Romantic Song AI Reel" },
-                    { id: "aS1d2f3G4hJ", title: "Manali Pine Forest Dreamy Couple Video" },
-                    { id: "lK9j8h7G6fD", title: "Luxury Yacht Dubai Pre-Wedding Teaser" },
-                    { id: "wE3r4t5Y6uI", title: "Vrindavan Divine Theme Couple Video" },
-                    { id: "rT5y6u7I8oP", title: "Taj Mahal Sunrise Royal AI Pre-Wedding" },
-                    { id: "yU7i8o9P0aS", title: "Rainy Romantic Bollywood Style AI Video" },
-                    { id: "uI9o0p1A2sD", title: "Udaipur Lake Pichola Cinematic Teaser" },
-                    { id: "iO0p1a2S3dF", title: "Swiss Alps Snowfall Couple AI Video" },
-                    { id: "oP1a2s3D4fG", title: "Vintage Retro 90s Bollywood Pre-Wedding" },
-                    { id: "sD3f4g5H6jK", title: "Neon Night City Romantic Couple Edit" },
-                    { id: "dF4g5h6J7kL", title: "Save The Date 3D Invitation AI Video" }
-                ]
-            },
-            review: {
-                title: "AI Spokesperson & Product Review Video",
-                desc: "Boost your Amazon, Flipkart, or Shopify sales with realistic AI presenter product reviews, unboxing, and ad commercials.",
-                bg: "boy.jpg",
-                rate: 500,
-                currency: "₹",
-                uploadLabel: "Upload Product Photos / Logo *",
-                showDemo: false,
-                razorpay: "https://razorpay.com",
-                videos: [
-                    { id: "gH6j7k8L9zX", title: "Smartwatch Features & Unboxing AI Review" },
-                    { id: "hJ7k8l9Z0xC", title: "Skincare & Serum Commercial AI Ad" },
-                    { id: "jK8l9z0X1cV", title: "Wireless Earbuds Tech Review Presentation" },
-                    { id: "kL9z0x1C2vB", title: "Home Kitchen Gadget E-Commerce Promo" }
-                ]
-            },
-            cartoon: {
-                title: "3D Cartoon, Mythological & Kids Story Video",
-                desc: "High-retention 3D animated stories, Ramayana/Krishna episodes, devotional mantras, and kids rhymes for YouTube monetization.",
-                bg: "girl.jpg",
-                rate: 10,
-                currency: "$",
-                inrRate: 850,
-                uploadLabel: "Upload Character Reference / Script File *",
-                showDemo: false,
-                razorpay: "https://razorpay.com",
-                videos: [
-                    { id: "lZ0x1c2V3bN", title: "3D Ramayana Epic Scene Animation" },
-                    { id: "zX1c2v3B4nM", title: "Devotional Mantra & Temple 3D Visuals" },
-                    { id: "cV3b4n5M6qW", title: "Kids Moral Story 3D Cartoon Episode" },
-                    { id: "vB4n5m6Q7wE", title: "Bal Krishna Leela 3D Animated Short" }
-                ]
-            }
-        };
-
-        let currentCat = "prewedding";
-
-        const defaultOrders = [
-            {
-                id: "FR-01",
-                name: "Rohan & Priya Sharma",
-                contact: "rohan.sharma@gmail.com",
-                category: "AI Pre-Wedding",
-                minutes: 3,
-                amountINR: 1463,
-                displayPrice: "₹1,463",
-                req: "Kashmir snowfall + Udaipur palace theme with Arijit Singh romantic track",
-                status: "Completed",
-                previewYtId: "mP6f2u0T2aA",
-                driveLink: "https://google.com",
-                deliveredAt: Date.now() - 86400000,
-                review: { stars: 5, text: "Unbelievable quality! Just from 2 normal phone selfies, they created a full Bollywood-level Kashmir pre-wedding video. Worth every rupee!" }
-            },
-            {
-                id: "FR-02",
-                name: "Vikramaditya Tech Store",
-                contact: "+91 98250 11223",
-                category: "Product Review",
-                minutes: 2,
-                amountINR: 975,
-                displayPrice: "₹975",
-                req: "3D studio product showcase for our new ANC Earbuds with Hindi + English voiceover",
-                status: "Completed",
-                previewYtId: "jK8l9z0X1cV",
-                driveLink: "https://google.com",
-                deliveredAt: Date.now() - 60000000,
-                review: { stars: 5, text: "Our Amazon ad CTR jumped by 40% after using Falcon Recon's 3D product video. Super fast delivery!" }
-            },
-            {
-                id: "FR-03",
-                name: "Ananya Verma (Kids TV)",
-                contact: "ananya.yt@gmail.com",
-                category: "3D Cartoon & Story",
-                minutes: 1,
-                amountINR: 850,
-                displayPrice: "$10 (₹850)",
-                req: "1 minute 3D animated Hanuman Chalisa / Ramayana intro for my YouTube channel",
-                status: "Completed",
-                previewYtId: "lZ0x1c2V3bN",
-                driveLink: "https://google.com",
-                deliveredAt: Date.now() - 45000000,
-                review: { stars: 5, text: "Pixar-level 3D lighting and expressions! My subscribers loved it." }
-            },
-            {
-                id: "FR-04",
-                name: "Siddharth Malhotra",
-                contact: "sid.m@gmail.com",
-                category: "AI Pre-Wedding",
-                minutes: 1,
-                amountINR: 500,
-                displayPrice: "₹500",
-                req: "Paris Eiffel Tower evening lights couple video",
-                status: "Preview Ready",
-                previewYtId: "qW8e2r4T6yU",
-                driveLink: "https://google.com",
-                deliveredAt: Date.now() - (2 * 3600 * 1000),
-                review: null
-            },
-            {
-                id: "FR-05",
-                name: "Meera Patel",
-                contact: "+91 99090 44556",
-                category: "AI Pre-Wedding",
+      <div class="order-form-box">
+        <h3 style="margin-bottom:10px;color:var(--gold)">🚀 Place Your Order Now</h3>
+        <form id="main-order-form" onsubmit="submitNewOrder(event)">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
