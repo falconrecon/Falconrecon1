@@ -1,113 +1,809 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Falcon Recon | 3D AI Video & Pre-Wedding Marketplace</title>
-<style>
-:root{--bg:#070b14;--card:rgba(15,23,42,0.92);--accent:#f43f5e;--gold:#fbbf24;--cyan:#38bdf8;--text:#f8fafc;--muted:#94a3b8}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-#dynamic-bg{position:fixed;inset:0;z-index:-2;background:url('couple.jpg') center/cover no-repeat;filter:brightness(0.32);transition:0.6s}
-.bg-overlay{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at top right,rgba(244,63,94,0.18),rgba(7,11,20,0.9))}
-header{background:rgba(4,7,13,0.95);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
-.logo{font-size:1.5rem;font-weight:800;cursor:pointer}.logo span{color:var(--accent)}
-nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.nav-item{position:relative;cursor:pointer;font-weight:600;font-size:0.9rem;padding:6px 10px;border-radius:6px}
-.nav-item:hover{color:var(--gold);background:rgba(255,255,255,0.06)}
-.dropdown-menu{display:none;position:absolute;top:100%;left:0;min-width:240px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:6px 0;z-index:200}
-.nav-item:hover .dropdown-menu{display:block}
-.dropdown-menu a,.dropdown-menu div{display:block;padding:9px 14px;color:var(--text);text-decoration:none;font-size:0.88rem}
-.dropdown-menu a:hover,.dropdown-menu div:hover{background:rgba(244,63,94,0.2);color:var(--gold)}
-.queue-bar{background:linear-gradient(90deg,#1e1b4b,#31102f,#1e1b4b);padding:10px 5%;display:flex;justify-content:center;gap:20px;border-bottom:1px solid rgba(251,191,36,0.4);font-size:0.88rem;flex-wrap:wrap;text-align:center}
-.pulse-dot{height:9px;width:9px;background:#22c55e;border-radius:50%;display:inline-block;margin-right:6px}
-.main-wrapper{max-width:1280px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:1fr 310px;gap:22px}
-@media(max-width:920px){.main-wrapper{grid-template-columns:1fr}}
-.glass-card{background:var(--card);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 12px 30px rgba(0,0,0,0.5)}
-.service-tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
-.s-tab{flex:1;min-width:170px;padding:13px;border-radius:10px;background:#0f172a;border:1px solid #334155;font-weight:700;cursor:pointer;text-align:center;transition:0.25s}
-.s-tab.active,.s-tab:hover{background:linear-gradient(135deg,var(--accent),#be123c);border-color:var(--gold)}
-.demo-flow{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;margin:16px 0;padding:14px;background:rgba(0,0,0,0.45);border-radius:10px;border:1px dashed #475569;text-align:center}
-.demo-flow img{width:85px;height:105px;object-fit:cover;border-radius:8px;border:2px solid var(--cyan)}
-.demo-flow .couple-img{width:140px;border-color:var(--gold)}
-.order-form-box{background:rgba(7,11,20,0.85);padding:18px;border-radius:10px;border:1px solid #334155;margin-top:15px}
-.fg{margin-bottom:12px}.fg label{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:4px;font-weight:600}
-.fg input,.fg textarea,.fg select{width:100%;padding:9px 11px;border-radius:7px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:0.92rem}
-.price-summary{background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.45);padding:12px;border-radius:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:7px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:0.9rem}
-.btn-gold{background:var(--gold);color:#000}.btn-cyan{background:var(--cyan);color:#000}.btn-green{background:#22c55e;color:#000}
-.v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:15px}
-.v-card{background:#0f172a;border:1px solid #2e3b55;border-radius:9px;overflow:hidden}
-.thumb{position:relative;height:185px;display:block;background:#000}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.play-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(244,63,94,0.95);color:#fff;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.preview-container{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden;border:2px solid var(--accent);margin:10px 0}
-.preview-container iframe{width:100%;height:100%;border:0}
-.heavy-watermark{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:center;align-items:center;background:repeating-linear-gradient(-30deg,rgba(0,0,0,0.35),rgba(0,0,0,0.35) 16px,rgba(244,63,94,0.22) 16px,rgba(244,63,94,0.22) 32px);z-index:10}
-.heavy-watermark span{font-size:1.3rem;font-weight:900;color:#fff;text-shadow:2px 2px 8px #000;transform:rotate(-20deg);border:2px solid #fff;padding:6px 14px;background:rgba(0,0,0,0.75);text-align:center}
-.leader-item{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#0f172a;border:1px solid #334155;border-radius:8px;margin-bottom:9px;cursor:pointer}
-.leader-item:hover{border-color:var(--gold)}
-.rank-badge{background:var(--gold);color:#000;font-weight:900;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.78rem;margin-right:7px}
-.review-card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:14px;margin-bottom:14px}
-details{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px 14px;margin-bottom:9px;cursor:pointer}
-summary{font-weight:700;color:var(--gold)}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:500;justify-content:center;align-items:center;padding:15px}
-.modal-content{background:#0f172a;border:1px solid #475569;border-radius:12px;padding:22px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
-.close-btn{position:absolute;top:10px;right:15px;font-size:1.5rem;cursor:pointer;color:var(--muted)}
-footer{background:#04070d;padding:25px 5%;text-align:center;border-top:1px solid #1e293b;color:var(--muted);font-size:0.84rem;margin-top:30px}
-footer a{color:var(--cyan);text-decoration:none}
-</style>
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falcon Recon | 3D AI Video & Pre-Wedding Marketplace</title>
+    <style>
+        :root {
+            --bg: #070b14;
+            --card: rgba(15, 23, 42, 0.92);
+            --accent: #f43f5e;
+            --gold: #fbbf24;
+            --cyan: #38bdf8;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #070b14;
+            color: #f8fafc;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: url('couple.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            transition: background-image 0.6s ease-in-out;
+        }
+        header {
+            background: rgba(4, 7, 13, 0.96);
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            color: #ffffff;
+        }
+        .logo span {
+            color: #f43f5e;
+        }
+        nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-item {
+            position: relative;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #f8fafc;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+        .nav-item:hover {
+            color: #fbbf24;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 245px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 6px 0;
+            z-index: 200;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+        }
+        .nav-item:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu a,
+        .dropdown-menu div {
+            display: block;
+            padding: 9px 14px;
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+        .dropdown-menu a:hover,
+        .dropdown-menu div:hover {
+            background: rgba(244, 63, 94, 0.2);
+            color: #fbbf24;
+        }
+        .queue-bar {
+            background: linear-gradient(90deg, #1e1b4b, #31102f, #1e1b4b);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.4);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .pulse-dot {
+            height: 10px;
+            width: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .main-wrapper {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 16px;
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 22px;
+        }
+        @media (max-width: 920px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+        .service-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .s-tab {
+            flex: 1;
+            min-width: 170px;
+            padding: 13px;
+            border-radius: 10px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            color: #ffffff;
+            transition: 0.25s;
+        }
+        .s-tab.active,
+        .s-tab:hover {
+            background: linear-gradient(135deg, #f43f5e, #be123c);
+            border-color: #fbbf24;
+        }
+        .demo-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            border: 1px dashed #475569;
+            text-align: center;
+        }
+        .demo-flow img {
+            width: 85px;
+            height: 105px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #38bdf8;
+        }
+        .demo-flow .couple-img {
+            width: 140px;
+            border-color: #fbbf24;
+        }
+        .order-form-box {
+            background: rgba(7, 11, 20, 0.9);
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            margin-top: 15px;
+        }
+        .fg {
+            margin-bottom: 12px;
+        }
+        .fg label {
+            display: block;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .fg input,
+        .fg textarea,
+        .fg select {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 7px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 0.92rem;
+        }
+        .price-summary {
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn {
+            display: inline-block;
+            background: #f43f5e;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .btn-gold {
+            background: #fbbf24;
+            color: #000000;
+        }
+        .btn-cyan {
+            background: #38bdf8;
+            color: #000000;
+        }
+        .btn-green {
+            background: #22c55e;
+            color: #000000;
+        }
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-top: 15px;
+        }
+        .v-card {
+            background: #0f172a;
+            border: 1px solid #2e3b55;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+        .thumb {
+            position: relative;
+            height: 185px;
+            display: block;
+            background: #000000;
+        }
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(244, 63, 94, 0.95);
+            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .preview-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000000;
+            border-radius: 9px;
+            overflow: hidden;
+            border: 2px solid #f43f5e;
+            margin: 10px 0;
+        }
+        .preview-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .heavy-watermark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: repeating-linear-gradient(-30deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35) 16px, rgba(244,63,94,0.22) 16px, rgba(244,63,94,0.22) 32px);
+            z-index: 10;
+        }
+        .heavy-watermark span {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px #000000;
+            transform: rotate(-20deg);
+            border: 2px solid #ffffff;
+            padding: 6px 14px;
+            background: rgba(0, 0, 0, 0.78);
+            text-align: center;
+        }
+        .leader-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: #0f172a;
+            border: 1px solid #334155;
 <body>
-<div id="dynamic-bg"></div><div class="bg-overlay"></div>
-<header>
-  <div class="logo" onclick="switchCategory('prewedding')">FALCON <span>RECON</span></div>
-  <nav>
-    <div class="nav-item" onclick="switchCategory('prewedding');window.scrollTo(0,0)">Home</div>
-    <div class="nav-item">YouTube Channels ▾
-      <div class="dropdown-menu">
-        <a href="https://youtube.com" target="_blank">🎬 Falcon Recon Channel ↗</a>
-        <a href="https://youtube.com" target="_blank">🌿 Evergreen Frames Channel ↗</a>
-      </div>
-    </div>
-    <div class="nav-item">Our Services ▾
-      <div class="dropdown-menu">
-        <div onclick="switchCategory('prewedding')">💑 1. AI Pre-Wedding (₹500/min)</div>
-        <div onclick="switchCategory('review')">🛍️ 2. Product Review (₹500/min)</div>
-        <div onclick="switchCategory('cartoon')">🧸 3. 3D Cartoon & Story ($10/min)</div>
-      </div>
-    </div>
-    <div class="nav-item" onclick="document.getElementById('tracker-section').scrollIntoView({behavior:'smooth'})">Track Order (FR-ID)</div>
-    <div class="nav-item" onclick="document.getElementById('faq-contact-section').scrollIntoView({behavior:'smooth'})">FAQ & Contact</div>
-  </nav>
-</header>
+    <div id="dynamic-bg" class="bg-layer"></div>
 
-<div class="queue-bar">
-  <div><span class="pulse-dot"></span><strong>Live Status:</strong> <span id="live-queue-count">1</span> Orders in Queue</div>
-  <div>⏱ <strong>Est. Delivery:</strong> <span id="live-delivery-days" style="color:var(--gold);font-weight:bold">2 Days</span> (2 Mins/Day)</div>
-  <div>🎁 <strong>Combo Offer:</strong> 2.5% OFF on 2+ Mins Orders!</div>
-</div>
+    <header>
+        <div class="logo" onclick="switchCategory('prewedding')">FALCON <span>RECON</span></div>
+        <nav>
+            <div class="nav-item" onclick="switchCategory('prewedding'); window.scrollTo(0,0);">Home</div>
+            <div class="nav-item">YouTube Channels ▾
+                <div class="dropdown-menu">
+                    <a href="https://youtube.com" target="_blank">🎬 Falcon Recon Channel ↗</a>
+                    <a href="https://youtube.com" target="_blank">🌿 Evergreen Frames Channel ↗</a>
+                </div>
+            </div>
+            <div class="nav-item">Our Services ▾
+                <div class="dropdown-menu">
+                    <div onclick="switchCategory('prewedding')">💑 1. AI Pre-Wedding (₹500/min)</div>
+                    <div onclick="switchCategory('review')">🛍️ 2. Product Review (₹500/min)</div>
+                    <div onclick="switchCategory('cartoon')">🧸 3. 3D Cartoon & Story ($10/min)</div>
+                </div>
+            </div>
+            <div class="nav-item" onclick="document.getElementById('tracker-section').scrollIntoView({behavior:'smooth'})">Track Order (FR-ID)</div>
+            <div class="nav-item" onclick="document.getElementById('faq-contact-section').scrollIntoView({behavior:'smooth'})">FAQ & Contact</div>
+        </nav>
+    </header>
 
-<div class="main-wrapper">
-  <div>
-    <div class="service-tabs">
-      <div class="s-tab active" id="tab-prewedding" onclick="switchCategory('prewedding')">💑 AI Pre-Wedding<br><small>₹500 / 1 Min</small></div>
-      <div class="s-tab" id="tab-review" onclick="switchCategory('review')">🛍️ Product Review<br><small>₹500 / 1 Min</small></div>
-      <div class="s-tab" id="tab-cartoon" onclick="switchCategory('cartoon')">🧸 3D Cartoon & Story<br><small>$10 (₹850) / 1 Min</small></div>
+    <div class="queue-bar">
+        <div><span class="pulse-dot"></span><strong>Live Status:</strong> <span id="live-queue-count">1</span> Orders in Queue</div>
+        <div>⏱ <strong>Est. Delivery:</strong> <span id="live-delivery-days" style="color:#fbbf24; font-weight:bold;">2 Days</span> (2 Mins/Day)</div>
+        <div>🎁 <strong>Combo Offer:</strong> 2.5% OFF on 2+ Mins Orders!</div>
     </div>
 
-    <div class="glass-card">
-      <h1 id="cat-title" style="font-size:1.7rem;margin-bottom:6px">AI Selfie to Pre-Wedding Video</h1>
-      <p id="cat-desc" style="color:var(--muted);font-size:0.95rem">Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris.</p>
+    <div class="main-wrapper">
+        <div>
+            <div class="service-tabs">
+                <div class="s-tab active" id="tab-prewedding" onclick="switchCategory('prewedding')">💑 AI Pre-Wedding<br><small>₹500 / 1 Min</small></div>
+                <div class="s-tab" id="tab-review" onclick="switchCategory('review')">🛍️ Product Review<br><small>₹500 / 1 Min</small></div>
+                <div class="s-tab" id="tab-cartoon" onclick="switchCategory('cartoon')">🧸 3D Cartoon & Story<br><small>$10 (₹850) / 1 Min</small></div>
+            </div>
 
-      <div class="demo-flow" id="prewedding-demo-box">
-        <div><img src="boy.jpg" alt="Groom"><br><small style="color:var(--cyan)">1. Groom Selfie</small></div>
-        <div style="font-size:1.4rem;font-weight:bold">+</div>
-        <div><img src="girl.jpg" alt="Bride"><br><small style="color:var(--cyan)">2. Bride Selfie</small></div>
-        <div style="font-size:1.8rem;color:var(--gold);font-weight:bold">➔</div>
-        <div><img src="couple.jpg" class="couple-img" alt="Couple"><br><small style="color:var(--gold)">🎬 1-Min AI Video</small></div>
-      </div>
+            <div class="glass-card">
+                <h1 id="cat-title" style="font-size:1.7rem; margin-bottom:6px;">AI Selfie to Pre-Wedding Video</h1>
+                <p id="cat-desc" style="color:#94a3b8; font-size:0.95rem;">Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris.</p>
 
-      <div class="order-form-box">
-        <h3 style="margin-bottom:10px;color:var(--gold)">🚀 Place Your Order Now</h3>
-        <form id="main-order-form" onsubmit="submitNewOrder(event)">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
+                <div class="demo-flow" id="prewedding-demo-box">
+                    <div><img src="boy.jpg" alt="Groom"><br><small style="color:#38bdf8;">1. Groom Selfie</small></div>
+                    <div style="font-size:1.4rem; font-weight:bold;">+</div>
+                    <div><img src="girl.jpg" alt="Bride"><br><small style="color:#38bdf8;">2. Bride Selfie</small></div>
+                    <div style="font-size:1.8rem; color:#fbbf24; font-weight:bold;">➔</div>
+                    <div><img src="couple.jpg" class="couple-img" alt="Couple"><br><small style="color:#fbbf24;">🎬 1-Min AI Video</small></div>
+                </div>
+
+                <div class="order-form-box">
+                    <h3 style="margin-bottom:10px; color:#fbbf24;">🚀 Place Your Order Now</h3>
+                    <form id="main-order-form" onsubmit="submitNewOrder(event)">
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px;">
+                            <div class="fg"><label>Your Name *</label><input type="text" id="ord-name" required placeholder="Full name"></div>
+                            <div class="fg"><label>Email / WhatsApp *</label><input type="text" id="ord-contact" required placeholder="you@gmail.com or +91..."></div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px;">
+                            <div class="fg"><label>Duration (Minutes) *</label>
+                                <select id="ord-duration" onchange="calculateOrderPrice()">
+                                    <option value="1">1 Minute (Standard)</option>
+                                    <option value="2">2 Minutes (2.5% OFF)</option>
+                                    <option value="3">3 Minutes (2.5% OFF)</option>
+                                    <option value="5">5 Minutes (2.5% OFF)</option>
+                                </select>
+                            </div>
+                            <div class="fg"><label id="upload-label">Upload Selfies / Photos *</label><input type="file" id="ord-files" multiple accept="image/*,video/*" required></div>
+                        </div>
+                        <div class="fg">
+                            <label>Project Requirements (Location, Song, Script) *</label>
+                            <textarea id="ord-req" rows="2" required placeholder="Describe locations, song, or product details..."></textarea>
+                        </div>
+                        <div class="price-summary">
+                            <div><span style="font-size:0.82rem; color:#94a3b8;">Total Price:</span><br><strong id="calc-price-display" style="font-size:1.25rem; color:#4ade80;">₹500</strong> <span id="discount-badge" style="display:none; background:#22c55e; color:#000; font-size:0.72rem; font-weight:bold; padding:2px 6px; border-radius:4px;">2.5% OFF!</span></div>
+                            <div><span style="font-size:0.82rem; color:#94a3b8;">Est. Delivery:</span><br><strong id="calc-time-display" style="font-size:1.05rem; color:#fbbf24;">2 Days</strong></div>
+                        </div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="submit" class="btn" style="flex:1;">1. Submit Order & Get FR-ID</button>
+                            <a href="https://razorpay.com" target="_blank" id="razorpay-pay-btn" class="btn btn-gold">2. Pay via Razorpay ↗</a>
+                        </div>
+                    </form>
+                </div>
+
+                <h3 style="margin-top:24px; margin-bottom:6px;">🎬 Previous Work Samples</h3>
+                <div class="v-grid" id="category-samples-grid"></div>
+            </div>
+
+            <div id="tracker-section" class="glass-card">
+                <h2 style="margin-bottom:6px;">🔍 Track Order & Download Portal (FR-01, FR-04...)</h2>
+                <p style="color:#94a3b8; font-size:0.88rem; margin-bottom:12px;">Enter Order ID (e.g. <strong>FR-01</strong> or <strong>FR-04</strong>) to check status, watch preview, or unlock HD download.</p>
+                <div style="display:flex; gap:8px; max-width:440px; margin-bottom:14px;">
+                    <input type="text" id="track-input" placeholder="Enter ID (e.g. FR-01)" style="flex:1; padding:9px; border-radius:7px; border:1px solid #334155; background:#0f172a; color:#fff; text-transform:uppercase;">
+                    <button class="btn btn-cyan" onclick="trackOrderById()">Track</button>
+                </div>
+                <div id="tracker-result-box" style="display:none; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:16px;"></div>
+            </div>
+
+            <div class="glass-card">
+                <h2 style="margin-bottom:6px;">⭐ Completed Orders & Client Reviews</h2>
+                <div id="completed-reviews-list"></div>
+            </div>
+
+            <div id="faq-contact-section" class="glass-card">
+                <h2 style="margin-bottom:12px;">❓ FAQ (How It Works)</h2>
+                <details open><summary>1. How do I place an order?</summary><p style="margin-top:6px; color:#94a3b8; font-size:0.88rem;">Select your service tab, upload photos, enter requirements, submit to get your FR-ID, and pay via Razorpay.</p></details>
+                <details><summary>2. How fast is delivery?</summary><p style="margin-top:6px; color:#94a3b8; font-size:0.88rem;">Standard speed is 2 minutes of video per day (minimum 2 days delivery).</p></details>
+                <details><summary>3. How does Preview & Download work?</summary><p style="margin-top:6px; color:#94a3b8; font-size:0.88rem;">Watch your watermarked preview in Track Order, request changes if needed, or submit a review to unlock clean HD Google Drive download (auto-completes in 10 hours).</p></details>
+                <hr style="border-color:#334155; margin:18px 0;">
+                <h2 style="margin-bottom:8px;">📩 Contact Us</h2>
+                <form onsubmit="submitContactQuery(event)">
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px;">
+                        <div class="fg"><label>Name</label><input type="text" id="q-name" required></div>
+                        <div class="fg"><label>Email</label><input type="email" id="q-email" required></div>
+                    </div>
+                    <div class="fg"><label>Message</label><textarea id="q-msg" rows="2" required></textarea></div>
+                    <button type="submit" class="btn btn-gold">Send Query</button>
+                </form>
+            </div>
+        </div>
+
+        <div>
+            <div class="glass-card" style="position:sticky; top:80px;">
+                <h3 style="color:#fbbf24; margin-bottom:5px;">🏆 Top Buyers</h3>
+                <p style="font-size:0.78rem; color:#94a3b8; margin-bottom:12px;">Click any buyer to view their order & review</p>
+                <div id="leaderboard-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="buyer-modal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+        <div class="modal-content">
+    <script>
+        const serviceData = {
+            prewedding: {
+                title: "AI Selfie to Pre-Wedding Video",
+                desc: "Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris with royal wedding outfits.",
+                bg: "couple.jpg",
+                rate: 500,
+                currency: "₹",
+                uploadLabel: "Upload 2 Selfies (Groom & Bride) *",
+                showDemo: true,
+                razorpay: "https://razorpay.com",
+                videos: [
+                    { id: "mP6f2u0T2aA", title: "Kashmir Snow Romantic AI Pre-Wedding" },
+                    { id: "kL9q1w8E4rT", title: "Royal Palace Sunset Couple Teaser" },
+                    { id: "vN3x7c5B1mP", title: "Leh-Ladakh Bike & Mountain Pre-Wedding" },
+                    { id: "qW8e2r4T6yU", title: "Paris Eiffel Tower Cinematic AI Video" },
+                    { id: "zX9c1v3B5nM", title: "Traditional Rajasthani Heritage Wedding Look" },
+                    { id: "pO0i9u8Y7tR", title: "Beach Sunset Romantic Song AI Reel" },
+                    { id: "aS1d2f3G4hJ", title: "Manali Pine Forest Dreamy Couple Video" },
+                    { id: "lK9j8h7G6fD", title: "Luxury Yacht Dubai Pre-Wedding Teaser" },
+                    { id: "wE3r4t5Y6uI", title: "Vrindavan Divine Theme Couple Video" },
+                    { id: "rT5y6u7I8oP", title: "Taj Mahal Sunrise Royal AI Pre-Wedding" },
+                    { id: "yU7i8o9P0aS", title: "Rainy Romantic Bollywood Style AI Video" },
+                    { id: "uI9o0p1A2sD", title: "Udaipur Lake Pichola Cinematic Teaser" },
+                    { id: "iO0p1a2S3dF", title: "Swiss Alps Snowfall Couple AI Video" },
+                    { id: "oP1a2s3D4fG", title: "Vintage Retro 90s Bollywood Pre-Wedding" },
+                    { id: "sD3f4g5H6jK", title: "Neon Night City Romantic Couple Edit" },
+                    { id: "dF4g5h6J7kL", title: "Save The Date 3D Invitation AI Video" }
+                ]
+            },
+            review: {
+                title: "AI Spokesperson & Product Review Video",
+                desc: "Boost your Amazon, Flipkart, or Shopify sales with realistic AI presenter product reviews, unboxing, and ad commercials.",
+                bg: "boy.jpg",
+                rate: 500,
+                currency: "₹",
+                uploadLabel: "Upload Product Photos / Logo *",
+                showDemo: false,
+                razorpay: "https://razorpay.com",
+                videos: [
+                    { id: "gH6j7k8L9zX", title: "Smartwatch Features & Unboxing AI Review" },
+                    { id: "hJ7k8l9Z0xC", title: "Skincare & Serum Commercial AI Ad" },
+                    { id: "jK8l9z0X1cV", title: "Wireless Earbuds Tech Review Presentation" },
+                    { id: "kL9z0x1C2vB", title: "Home Kitchen Gadget E-Commerce Promo" }
+                ]
+            },
+            cartoon: {
+                title: "3D Cartoon, Mythological & Kids Story Video",
+                desc: "High-retention 3D animated stories, Ramayana/Krishna episodes, devotional mantras, and kids rhymes for YouTube monetization.",
+                bg: "girl.jpg",
+                rate: 10,
+                currency: "$",
+                inrRate: 850,
+                uploadLabel: "Upload Character Reference / Script File *",
+                showDemo: false,
+                razorpay: "https://razorpay.com",
+                videos: [
+                    { id: "lZ0x1c2V3bN", title: "3D Ramayana Epic Scene Animation" },
+                    { id: "zX1c2v3B4nM", title: "Devotional Mantra & Temple 3D Visuals" },
+                    { id: "cV3b4n5M6qW", title: "Kids Moral Story 3D Cartoon Episode" },
+                    { id: "vB4n5m6Q7wE", title: "Bal Krishna Leela 3D Animated Short" }
+                ]
+            }
+        };
+
+        let currentCat = "prewedding";
+
+        const defaultOrders = [
+            {
+                id: "FR-01",
+                name: "Rohan & Priya Sharma",
+                contact: "rohan.sharma@gmail.com",
+                category: "AI Pre-Wedding",
+                minutes: 3,
+                amountINR: 1463,
+                displayPrice: "₹1,463",
+                req: "Kashmir snowfall + Udaipur palace theme with Arijit Singh romantic track",
+                status: "Completed",
+                previewYtId: "mP6f2u0T2aA",
+                driveLink: "https://google.com",
+                deliveredAt: Date.now() - 86400000,
+                review: { stars: 5, text: "Unbelievable quality! Just from 2 normal phone selfies, they created a full Bollywood-level Kashmir pre-wedding video. Worth every rupee!" }
+            },
+            {
+                id: "FR-02",
+                name: "Vikramaditya Tech Store",
+                contact: "+91 98250 11223",
+                category: "Product Review",
+                minutes: 2,
+                amountINR: 975,
+                displayPrice: "₹975",
+                req: "3D studio product showcase for our new ANC Earbuds with Hindi + English voiceover",
+                status: "Completed",
+                previewYtId: "jK8l9z0X1cV",
+                driveLink: "https://google.com",
+                deliveredAt: Date.now() - 60000000,
+                review: { stars: 5, text: "Our Amazon ad CTR jumped by 40% after using Falcon Recon's 3D product video. Super fast delivery!" }
+            },
+            {
+                id: "FR-03",
+                name: "Ananya Verma (Kids TV)",
+                contact: "ananya.yt@gmail.com",
+                category: "3D Cartoon & Story",
+                minutes: 1,
+                amountINR: 850,
+                displayPrice: "$10 (₹850)",
+                req: "1 minute 3D animated Hanuman Chalisa / Ramayana intro for my YouTube channel",
+                status: "Completed",
+                previewYtId: "lZ0x1c2V3bN",
+                driveLink: "https://google.com",
+                deliveredAt: Date.now() - 45000000,
+                review: { stars: 5, text: "Pixar-level 3D lighting and expressions! My subscribers loved it." }
+            },
+            {
+                id: "FR-04",
+                name: "Siddharth Malhotra",
+                contact: "sid.m@gmail.com",
+                category: "AI Pre-Wedding",
+                minutes: 1,
+                amountINR: 500,
+                displayPrice: "₹500",
+                req: "Paris Eiffel Tower evening lights couple video",
+                status: "Preview Ready",
+                previewYtId: "qW8e2r4T6yU",
+                driveLink: "https://google.com",
+                deliveredAt: Date.now() - 7200000,
+                review: null
+            },
+            {
+                id: "FR-05",
+                name: "Meera Patel",
+                contact: "+91 99090 44556",
+                category: "AI Pre-Wedding",
+                minutes: 2,
+                amountINR: 975,
+                displayPrice: "₹975",
+                req: "Leh Ladakh bullet ride & pangong lake couple video",
+                status: "In Queue",
+                previewYtId: "",
+                driveLink: "",
+                deliveredAt: null,
+                review: null
+            }
+        ];
+        function getOrders() {
+            let saved = localStorage.getItem("falcon_recon_orders_v3");
+            if (!saved) {
+                localStorage.setItem("falcon_recon_orders_v3", JSON.stringify(defaultOrders));
+                return JSON.parse(JSON.stringify(defaultOrders));
+            }
+            return JSON.parse(saved);
+        }
+
+        function saveOrders(list) {
+            localStorage.setItem("falcon_recon_orders_v3", JSON.stringify(list));
+            refreshAllUI();
+        }
+
+        function getQueries() {
+            return JSON.parse(localStorage.getItem("falcon_recon_queries_v3") || "[]");
+        }
+
+        function checkTenHourAutoComplete() {
+            let orders = getOrders();
+            let changed = false;
+            const TEN_HOURS_MS = 10 * 60 * 60 * 1000;
+
+            orders.forEach(o => {
+                if (o.status === "Preview Ready" && o.deliveredAt) {
+                    if (Date.now() - o.deliveredAt >= TEN_HOURS_MS) {
+                        o.status = "Completed";
+                        if (!o.review) {
+                            o.review = { stars: 5, text: "Auto-completed after 10 hours of preview delivery (No modification requested)." };
+                        }
+                        changed = true;
+                    }
+                }
+            });
+
+            if (changed) saveOrders(orders);
+        }
+
+        function switchCategory(catKey) {
+            currentCat = catKey;
+            const data = serviceData[catKey];
+
+            document.querySelectorAll(".s-tab").forEach(t => t.classList.remove("active"));
+            document.getElementById("tab-" + catKey).classList.add("active");
+            document.getElementById("dynamic-bg").style.backgroundImage = `url('${data.bg}')`;
+
+            document.getElementById("cat-title").innerText = data.title;
+            document.getElementById("cat-desc").innerText = data.desc;
+            document.getElementById("upload-label").innerText = data.uploadLabel;
+            document.getElementById("prewedding-demo-box").style.display = data.showDemo ? "flex" : "none";
+            document.getElementById("razorpay-pay-btn").href = data.razorpay;
+
+            const vGrid = document.getElementById("category-samples-grid");
+            vGrid.innerHTML = data.videos.map(v => `
+                <div class="v-card">
+                    <a class="thumb" href="https://youtube.com{v.id}" target="_blank">
+                        <img src="https://youtube.com{v.id}/hqdefault.jpg" alt="${v.title}" onerror="this.src='${data.bg}'">
+                        <div class="play-badge">▶</div>
+                    </a>
+                    <div style="padding:12px;">
+                        <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">${v.title}</div>
+                        <a href="https://youtube.com{v.id}" target="_blank" style="color:#38bdf8; font-size:0.8rem; text-decoration:none;">Watch on YouTube ↗</a>
+                    </div>
+                </div>
+            `).join("");
+
+            calculateOrderPrice();
+        }
+
+        function calculateOrderPrice() {
+            const data = serviceData[currentCat];
+            const mins = parseInt(document.getElementById("ord-duration").value);
+            const orders = getOrders();
+
+            const activeOrders = orders.filter(o => o.status === "In Queue" || o.status === "In Progress");
+            const queuedMinutes = activeOrders.reduce((sum, o) => sum + o.minutes, 0);
+            const totalMinutesToProcess = queuedMinutes + mins;
+            const estDays = Math.max(2, Math.ceil(totalMinutesToProcess / 2));
+
+            let rawTotal = data.rate * mins;
+            let hasDiscount = mins >= 2;
+            let finalTotal = hasDiscount ? (rawTotal * 0.975) : rawTotal;
+
+            if (data.currency === "$") {
+                let inrApprox = Math.round(finalTotal * data.inrRate);
+                document.getElementById("calc-price-display").innerText = `$${finalTotal.toFixed(2)} (₹${inrApprox})`;
+            } else {
+                document.getElementById("calc-price-display").innerText = `₹${Math.round(finalTotal)}`;
+            }
+
+            document.getElementById("discount-badge").style.display = hasDiscount ? "inline-block" : "none";
+            document.getElementById("calc-time-display").innerText = `${estDays} Days`;
+        }
+
+        function submitNewOrder(e) {
+            e.preventDefault();
+            const orders = getOrders();
+            const nextNum = orders.length + 1;
+            const newId = "FR-" + (nextNum < 10 ? "0" + nextNum : nextNum);
+
+            const data = serviceData[currentCat];
+            const mins = parseInt(document.getElementById("ord-duration").value);
+            let rawTotal = data.rate * mins;
+            let finalTotal = mins >= 2 ? (rawTotal * 0.975) : rawTotal;
+            let amountINR = data.currency === "$" ? Math.round(finalTotal * data.inrRate) : Math.round(finalTotal);
+            let displayPrice = data.currency === "$" ? `$${finalTotal.toFixed(2)} (₹${amountINR})` : `₹${amountINR}`;
+
+            const newOrder = {
+                id: newId,
+                name: document.getElementById("ord-name").value.trim(),
+                contact: document.getElementById("ord-contact").value.trim(),
+                category: data.title,
+                minutes: mins,
+                amountINR: amountINR,
+                displayPrice: displayPrice,
+                req: document.getElementById("ord-req").value.trim(),
+                status: "In Queue",
+                previewYtId: "",
+                driveLink: "",
+                deliveredAt: null,
+                review: null
+            };
+
+            orders.push(newOrder);
+            saveOrders(orders);
+
+            alert(`🎉 Order Placed Successfully!\n\nYour Order Tracking ID is: ${newId}\n\nPlease complete payment via Razorpay and use ${newId} in the Track Order section below anytime!`);
+            document.getElementById("main-order-form").reset();
+            calculateOrderPrice();
+
+            document.getElementById("track-input").value = newId;
+            trackOrderById();
+            document.getElementById("tracker-section").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function trackOrderById() {
+            checkTenHourAutoComplete();
+            const inputId = document.getElementById("track-input").value.trim().toUpperCase();
+            const box = document.getElementById("tracker-result-box");
+            const orders = getOrders();
+            const order = orders.find(o => o.id === inputId);
+
+            box.style.display = "block";
+            if (!order) {
+                box.innerHTML = `<p style="color:#f43f5e; font-weight:bold;">❌ Order ID "${inputId}" not found. Try FR-01, FR-04, or FR-05.</p>`;
+                return;
+            }
+
+            let statusColor = order.status === "Completed" ? "#4ade80" : (order.status === "Preview Ready" ? "#fbbf24" : "#38bdf8");
+            let html = `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid #334155; padding-bottom:12px; margin-bottom:14px;">
+                    <div>
+                        <span style="font-size:1.25rem; font-weight:800; color:#fbbf24;">${order.id}</span> — <strong>${order.name}</strong>
+                        <div style="font-size:0.85rem; color:#94a3b8;">${order.category} • ${order.minutes} Min(s) • ${order.displayPrice}</div>
+                    </div>
+                    <span style="background:${statusColor}; color:#000; font-weight:800; padding:5px 12px; border-radius:20px; font-size:0.85rem;">${order.status}</span>
+                </div>
+                <p style="font-size:0.9rem; margin-bottom:12px;"><strong>Requirements:</strong> ${order.req}</p>
+            `;
+
+            if (order.status === "In Queue" || order.status === "In Progress") {
+                html += `<div style="background:rgba(56, 189, 248, 0.12); border:1px solid #38bdf8; padding:12px; border-radius:8px; color:#38bdf8;">
+                    ⏳ Your video is currently in our AI rendering & editing pipeline. Check back soon for your preview!
+                </div>`;
+            } 
+            else if (order.status === "Preview Ready") {
+                const elapsedHrs = ((Date.now() - order.deliveredAt) / 3600000).toFixed(1);
+                const leftHrs = Math.max(0, (10 - elapsedHrs)).toFixed(1);
+
+                html += `
+                    <div style="background:rgba(251, 191, 36, 0.12); border:1px solid #fbbf24; padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:0.88rem;">
+                        🎬 <strong>Your Preview Video is Ready!</strong> Auto-completes in <strong>${leftHrs} hours</strong> if no modification is requested.
+                    </div>
+                    <div class="preview-container">
+                        <iframe src="https://youtube.com{order.previewYtId || 'mP6f2u0T2aA'}?rel=0" allowfullscreen></iframe>
+                        <div class="heavy-watermark"><span>FALCON RECON<br>PREVIEW ONLY (${order.id})</span></div>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                        <button class="btn" style="background:#334155;" onclick="requestModification('${order.id}')">✏️ Request Modification</button>
+                    </div>
+                    <div style="margin-top:18px; padding-top:15px; border-top:1px solid #334155;">
+                        <h4 style="color:#4ade80; margin-bottom:8px;">⭐ Happy with the Preview? Submit Review to Unlock Clean HD Download:</h4>
+                        <div class="fg">
+                            <label>Rating</label>
+                            <select id="rev-stars-${order.id}">
