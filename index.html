@@ -325,3 +325,183 @@
                 review: null
             },
             {
+    <div id="buyer-modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('buyer-modal').style.display='none'">&times;</span>
+            <div id="buyer-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-content" style="max-width:750px;">
+            <span class="close-btn" onclick="document.getElementById('admin-modal').style.display='none'">&times;</span>
+            <h2 style="color:var(--gold); margin-bottom:10px;">🔐 Falcon Recon Admin Control Panel</h2>
+            
+            <div id="admin-login-box">
+                <p style="color:var(--muted); font-size:0.9rem; margin-bottom:10px;">Enter Admin Password to manage orders, delivery links, and client queries:</p>
+                <div style="display:flex; gap:10px;">
+                    <input type="password" id="admin-pass-input" placeholder="Enter Password (falcon123)" style="flex:1; padding:10px; border-radius:8px; border:1px solid #334155; background:#070b14; color:white;">
+                    <button class="btn" onclick="verifyAdmin()">Login</button>
+                </div>
+            </div>
+
+            <div id="admin-dashboard-box" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+                    <span style="color:#4ade80; font-weight:bold;">✅ Logged in as Admin</span>
+                    <button class="btn btn-cyan" style="padding:6px 12px; font-size:0.8rem;" onclick="resetDemoData()">Reset Default Demo Data</button>
+                </div>
+
+                <h3 style="margin-bottom:10px; border-bottom:1px solid #334155; padding-bottom:5px;">📦 All Orders (Update Status & Links)</h3>
+                <div id="admin-orders-list" style="margin-bottom:20px;"></div>
+
+                <h3 style="margin-bottom:10px; border-bottom:1px solid #334155; padding-bottom:5px;">📩 Contact Queries</h3>
+                <div id="admin-queries-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Falcon Recon</strong> — AI Video & 3D Production Studio | Vadodara, Gujarat, India</p>
+        <p style="margin-top:6px;">
+            Channels: <a href="https://youtube.com" target="_blank">@FalconRecon-y4c</a> | 
+            <a href="https://youtube.com" target="_blank">@EvergreenFrames-f7k</a>
+        </p>
+        <p style="margin-top:10px; font-size:0.78rem; color:#475569;">
+            © 2026 Falcon Recon. All rights reserved. • 
+            <span style="cursor:pointer; text-decoration:underline;" onclick="openAdminPanel()">Staff Portal</span>
+        </p>
+    </footer>
+
+    <script>
+        const serviceData = {
+            prewedding: {
+                title: "AI Selfie to Pre-Wedding Video",
+                desc: "Send 2 simple selfies and get a 1-minute romantic video in Kashmir, Leh-Ladakh, or Paris with royal wedding outfits.",
+                bg: "couple.jpg",
+                rate: 500,
+                currency: "₹",
+                uploadLabel: "Upload 2 Selfies (Groom & Bride) *",
+                showDemo: true,
+                razorpay: "https://razorpay.com",
+                videos: [
+                    { id: "mP6f2u0T2aA", title: "Kashmir Snow Romantic AI Pre-Wedding" },
+                    { id: "kL9q1w8E4rT", title: "Royal Palace Sunset Couple Teaser" },
+                    { id: "vN3x7c5B1mP", title: "Leh-Ladakh Bike & Mountain Pre-Wedding" },
+                    { id: "qW8e2r4T6yU", title: "Paris Eiffel Tower Cinematic AI Video" },
+                    { id: "zX9c1v3B5nM", title: "Traditional Rajasthani Heritage Wedding Look" },
+                    { id: "pO0i9u8Y7tR", title: "Beach Sunset Romantic Song AI Reel" },
+                    { id: "aS1d2f3G4hJ", title: "Manali Pine Forest Dreamy Couple Video" },
+                    { id: "lK9j8h7G6fD", title: "Luxury Yacht Dubai Pre-Wedding Teaser" },
+                    { id: "wE3r4t5Y6uI", title: "Vrindavan Divine Theme Couple Video" },
+                    { id: "rT5y6u7I8oP", title: "Taj Mahal Sunrise Royal AI Pre-Wedding" },
+                    { id: "yU7i8o9P0aS", title: "Rainy Romantic Bollywood Style AI Video" },
+                    { id: "uI9o0p1A2sD", title: "Udaipur Lake Pichola Cinematic Teaser" },
+                    { id: "iO0p1a2S3dF", title: "Swiss Alps Snowfall Couple AI Video" },
+                    { id: "oP1a2s3D4fG", title: "Vintage Retro 90s Bollywood Pre-Wedding" },
+                    { id: "sD3f4g5H6jK", title: "Neon Night City Romantic Couple Edit" },
+                    { id: "dF4g5h6J7kL", title: "Save The Date 3D Invitation AI Video" }
+                ]
+            },
+            review: {
+                title: "AI Spokesperson & Product Review Video",
+                desc: "Boost your Amazon, Flipkart, or Shopify sales with realistic AI presenter product reviews, unboxing, and ad commercials.",
+                bg: "boy.jpg",
+                rate: 500,
+                currency: "₹",
+                uploadLabel: "Upload Product Photos / Logo *",
+                showDemo: false,
+                razorpay: "https://razorpay.com",
+                videos: [
+                    { id: "gH6j7k8L9zX", title: "Smartwatch Features & Unboxing AI Review" },
+                    { id: "hJ7k8l9Z0xC", title: "Skincare & Serum Commercial AI Ad" },
+                    { id: "jK8l9z0X1cV", title: "Wireless Earbuds Tech Review Presentation" },
+                    { id: "kL9z0x1C2vB", title: "Home Kitchen Gadget E-Commerce Promo" }
+                ]
+            },
+            cartoon: {
+                title: "3D Cartoon, Mythological & Kids Story Video",
+                desc: "High-retention 3D animated stories, Ramayana/Krishna episodes, devotional mantras, and kids rhymes for YouTube monetization.",
+                bg: "girl.jpg",
+                rate: 10,
+                currency: "$",
+                inrRate: 850,
+                uploadLabel: "Upload Character Reference / Script File *",
+                showDemo: false,
+                razorpay: "https://razorpay.com",
+                videos: [
+                    { id: "lZ0x1c2V3bN", title: "3D Ramayana Epic Scene Animation" },
+                    { id: "zX1c2v3B4nM", title: "Devotional Mantra & Temple 3D Visuals" },
+                    { id: "cV3b4n5M6qW", title: "Kids Moral Story 3D Cartoon Episode" },
+                    { id: "vB4n5m6Q7wE", title: "Bal Krishna Leela 3D Animated Short" }
+                ]
+            }
+        };
+
+        let currentCat = "prewedding";
+
+        const defaultOrders = [
+            {
+                id: "FR-01",
+                name: "Rohan & Priya Sharma",
+                contact: "rohan.sharma@gmail.com",
+                category: "AI Pre-Wedding",
+                minutes: 3,
+                amountINR: 1463,
+                displayPrice: "₹1,463",
+                req: "Kashmir snowfall + Udaipur palace theme with Arijit Singh romantic track",
+                status: "Completed",
+                previewYtId: "mP6f2u0T2aA",
+                driveLink: "https://google.com",
+                deliveredAt: Date.now() - 86400000,
+                review: { stars: 5, text: "Unbelievable quality! Just from 2 normal phone selfies, they created a full Bollywood-level Kashmir pre-wedding video. Worth every rupee!" }
+            },
+            {
+                id: "FR-02",
+                name: "Vikramaditya Tech Store",
+                contact: "+91 98250 11223",
+                category: "Product Review",
+                minutes: 2,
+                amountINR: 975,
+                displayPrice: "₹975",
+                req: "3D studio product showcase for our new ANC Earbuds with Hindi + English voiceover",
+                status: "Completed",
+                previewYtId: "jK8l9z0X1cV",
+                driveLink: "https://google.com",
+                deliveredAt: Date.now() - 60000000,
+                review: { stars: 5, text: "Our Amazon ad CTR jumped by 40% after using Falcon Recon's 3D product video. Super fast delivery!" }
+            },
+            {
+                id: "FR-03",
+                name: "Ananya Verma (Kids TV)",
+                contact: "ananya.yt@gmail.com",
+                category: "3D Cartoon & Story",
+                minutes: 1,
+                amountINR: 850,
+                displayPrice: "$10 (₹850)",
+                req: "1 minute 3D animated Hanuman Chalisa / Ramayana intro for my YouTube channel",
+                status: "Completed",
+                previewYtId: "lZ0x1c2V3bN",
+                driveLink: "https://google.com",
+                deliveredAt: Date.now() - 45000000,
+                review: { stars: 5, text: "Pixar-level 3D lighting and expressions! My subscribers loved it." }
+            },
+            {
+                id: "FR-04",
+                name: "Siddharth Malhotra",
+                contact: "sid.m@gmail.com",
+                category: "AI Pre-Wedding",
+                minutes: 1,
+                amountINR: 500,
+                displayPrice: "₹500",
+                req: "Paris Eiffel Tower evening lights couple video",
+                status: "Preview Ready",
+                previewYtId: "qW8e2r4T6yU",
+                driveLink: "https://google.com",
+                deliveredAt: Date.now() - (2 * 3600 * 1000),
+                review: null
+            },
+            {
+                id: "FR-05",
+                name: "Meera Patel",
+                contact: "+91 99090 44556",
+                category: "AI Pre-Wedding",
